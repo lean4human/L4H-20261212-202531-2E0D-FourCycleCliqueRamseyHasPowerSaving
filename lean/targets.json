@@ -31,8 +31,8 @@
         "locator": "1978 proceedings, Section 4, p. 34, equation (5).",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the conjecture. Joel Spencer established a lower bound. Endre Szemerédi obtained the logarithmically improved upper bound reported by Erdős in 1984. Yair Caro, Yusheng Li, Cecil C. Rousseau, and Yuming Zhang published an upper bound of the same order. Tom Bohman and Peter Keevash bounded the independence number in the four-cycle-free process, yielding a lower bound.",
-        "revision": "2facd36cb7a614dfecadd4a3fa3eed243034f690",
-        "sha256": "b5b79f7fefe5c2e0d0ed0688f8fc8b20a897e40256e76b423c56fd65e7b1a1b4"
+        "revision": "acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
+        "sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673"
       },
       "state": "preparing",
       "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
