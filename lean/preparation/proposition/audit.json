@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At clique order one the complete graph has one vertex and zero edges.",
+      "clause": "cycle-and-clique",
+      "conclusion": "The two disjuncts require a red four-cycle or a blue clique of order n.",
+      "definitions": "The cycle graph joins consecutive residues modulo four. The complete graph joins every pair of distinct vertices.",
+      "dependencies": "Mathlib supplies cycleGraph and completeGraph on the corresponding finite vertex types.",
+      "hypotheses": "Each pattern is sought in its designated colour on the same host vertex set.",
+      "nonvacuity": "The cycle graph contains four distinct vertices and four edges.",
+      "quantifiers": "The cycle order is fixed at four. The clique order varies over the natural numbers above the threshold.",
+      "scope_and_credit": "Erdős fixes the first pattern at the four-edge circuit in equation (5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-blue graph fails the Ramsey condition whenever N is smaller than the positive clique order.",
+      "clause": "two-colour-ramsey-number",
+      "conclusion": "A qualifying order is an upper bound on the least qualifying order. The least order itself qualifies.",
+      "definitions": "Every red and blue edge colouring gives a red graph. Among distinct vertices the graph complement consists exactly of blue edges.",
+      "dependencies": "The representation uses SimpleGraph, Fin, and graph complement. The least qualifying natural number exists by well-ordering.",
+      "hypotheses": "The host is complete, and each unordered pair of distinct vertices gets exactly one colour.",
+      "nonvacuity": "The finite Ramsey theorem for a red clique of order four or a blue clique of order n ensures that the set of qualifying orders has a minimum.",
+      "quantifiers": "For each relevant n the target chooses N before ranging over all simple graphs on Fin N.",
+      "scope_and_credit": "Erdős defines the two-colour vertex Ramsey number on printed page 33. Exchanging the colours recovers his 1981 and 1984 notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A red clique on four vertices contains a four-cycle under this predicate.",
+      "clause": "ordinary-subgraphs",
+      "conclusion": "The required four cycle edges suffice even when both diagonals are also red.",
+      "definitions": "IsContained means that a Copy exists. A Copy is an injective graph homomorphism.",
+      "dependencies": "Mathlib’s Copy and IsContained preserve adjacency and allow extra host edges.",
+      "hypotheses": "Every edge of the pattern must map to an edge in the specified colour.",
+      "nonvacuity": "Injectivity prevents a triangle or a closed walk on repeated vertices from serving as a four-cycle.",
+      "quantifiers": "For each colouring, either disjunct may supply its own injective map of pattern vertices.",
+      "scope_and_credit": "Erdős explicitly uses ordinary subgraphs in the Section V definition of his 1981 restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity conjunct rules out a saving of zero.",
+      "clause": "fixed-positive-power-saving",
+      "conclusion": "The target asks for one fixed power saving on the whole eventual range.",
+      "definitions": "The conjunct 0 < ε makes the reduction in the quadratic exponent positive.",
+      "dependencies": "The binder and its positivity constraint use the real numbers and their strict order.",
+      "hypotheses": "The threshold may depend on the chosen saving. The same saving applies at all larger clique orders.",
+      "nonvacuity": "Every eligible saving must still satisfy the bound at arbitrarily large clique orders.",
+      "quantifiers": "The existential real saving precedes the threshold and every clique order.",
+      "scope_and_credit": "On printed page 34 Erdős explicitly requires epsilon to be independent of n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required clique order is the threshold plus one. A natural threshold gives a positive base for the real power.",
+      "clause": "eventual-range",
+      "conclusion": "Every sufficiently large natural clique order must admit a qualifying host below the strict bound.",
+      "definitions": "The Lean condition threshold < n precisely expresses n greater than the chosen threshold.",
+      "dependencies": "The order on the natural numbers gives the unbounded eventual range.",
+      "hypotheses": "The implication requires the host witness exactly on clique orders strictly above the threshold.",
+      "nonvacuity": "There are infinitely many clique orders above every natural threshold.",
+      "quantifiers": "One natural threshold is chosen before the universal quantifier over natural clique orders.",
+      "scope_and_credit": "The clause captures Erdős’s explicit threshold in equation (5). In the pinned upstream bound a larger constant covers the finitely many omitted positive orders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness equal to the real power fails the strict inequality. A constant in the pinned upstream power bound is absorbed by halving its positive saving and increasing the threshold.",
+      "clause": "strict-upper-bound",
+      "conclusion": "The witness condition is equivalent to the least Ramsey order lying strictly below the same power. The established upper bound is a constant times n squared divided by the square of log n. Its ratio to the conjectured power tends to infinity for each positive epsilon.",
+      "definitions": "Real.rpow uses the natural clique order cast to the reals and the real exponent two minus epsilon. The host order is also cast to the reals.",
+      "dependencies": "The equivalence uses the minimum property of the Ramsey order and the order-preserving natural-to-real cast. On positive bases Real.rpow agrees with ordinary real exponentiation.",
+      "hypotheses": "The strict inequality bounds a natural order whose Ramsey property holds for every colouring.",
+      "nonvacuity": "For each proposed saving and threshold, a disproof needs a larger clique order whose least Ramsey order reaches or exceeds the proposed power.",
+      "quantifiers": "Each eligible clique order may have a different witness N. The reported logarithmic upper bound uses one constant independent of n.",
+      "scope_and_credit": "Erdős states the conjecture in 1978 at equation (5). He credits the strict logarithmic upper bound to Szemerédi in 1984 at equation (33), page 67. Keevash, Long, and Skokan give the same order in Section 7 and cite Caro, Li, Rousseau, and Zhang.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a6288d531a87e9407b114d4cbe5e84fdb10805964f572070e477d4eb93ae389",
+  "repository": "lean4human/L4H-20261212-202531-2E0D-FourCycleCliqueRamseyHasPowerSaving",
+  "reviewer_operation": "site-review-OQbIAA8Dg_Gu2KbIKN-DGyv8sTTIQCYEkAQVJM6H0D0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 33 of the 1978 proceedings defines the two-colour graph Ramsey number. Equation (5) on printed page 34 specifies the cycle and clique, the strict comparison, the eventual range and a positive saving independent of the clique order. The frozen target preserves each of these conditions. A witness order gives the strict bound by minimality, and the Ramsey number itself witnesses the converse. Increasing the constant to cover finitely many small positive orders gives the pinned upstream formulation. Starting with that formulation, halving its positive saving absorbs the constant for sufficiently large orders. Erdős’s 1984 equation (33) and Keevash, Long, and Skokan’s Section 7 establish the reported logarithmic upper bound as partial progress.",
+  "source_digest": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673",
+  "target_id": "proposition"
+}

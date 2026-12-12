@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $C_4$ is the cycle on four vertices, and $K_n$ is the complete graph on $n$ vertices.",
+      "id": "cycle-and-clique",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n            SimpleGraph.IsContained (SimpleGraph.completeGraph (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-colour graph Ramsey number $R(C_4,K_n)$ is the least integer $N$ such that every red–blue colouring of the edges of $K_N$ contains a red copy of $C_4$ or a blue copy of $K_n$.",
+      "id": "two-colour-ramsey-number",
+      "lean_fragment": "∃ N : ℕ, (N : ℝ) < Real.rpow (n : ℝ) (2 - ε) ∧\n        ∀ G : SimpleGraph (Fin N),\n          SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n            SimpleGraph.IsContained (SimpleGraph.completeGraph (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy is an ordinary subgraph. In particular, a four-cycle may have chords in the host graph.",
+      "id": "ordinary-subgraphs",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n            SimpleGraph.IsContained (SimpleGraph.completeGraph (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real number $\\varepsilon>0$",
+      "id": "fixed-positive-power-saving",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a natural number $n_0$ such that the following inequality holds for every natural number $n>n_0$?",
+      "id": "eventual-range",
+      "lean_fragment": "∃ threshold : ℕ, ∀ n : ℕ, threshold < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$R(C_4,K_n)<n^{2-\\varepsilon}$$",
+      "id": "strict-upper-bound",
+      "lean_fragment": "∃ N : ℕ, (N : ℝ) < Real.rpow (n : ℝ) (2 - ε) ∧\n        ∀ G : SimpleGraph (Fin N),\n          SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n            SimpleGraph.IsContained (SimpleGraph.completeGraph (Fin n)) Gᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the strict Ramsey inequality through a witness host order. At that order every red and blue colouring has a red four-cycle or a blue clique of the required size.",
+      "credit": "Paul Erdős posed the conjecture in 1978 and reported Endre Szemerédi’s upper bound in 1984. Keevash, Long, and Skokan cite Yair Caro, Yusheng Li, Cecil C. Rousseau, and Yuming Zhang for an upper bound of the same order. Joel Spencer proved a lower bound by avoiding short cycles. Tom Bohman and Peter Keevash also obtained a lower bound from the four-cycle-free process.",
+      "motivation": "The known upper bound improves quadratic growth by two powers of a logarithm. Erdős asked whether the Ramsey number admits a fixed positive saving in the exponent for all sufficiently large clique orders.",
+      "statement": "Do there exist a real number $\\varepsilon>0$ and a natural number $n_0$ such that the following inequality holds for every natural number $n>n_0$?\n\n$$R(C_4,K_n)<n^{2-\\varepsilon}$$",
+      "title": "Erdős’s power-saving conjecture for the four-cycle versus clique Ramsey number"
+    },
+    "zh": {
+      "contribution": "Lean 陈述用一个满足严格幂次上界的宿主阶数表达 Ramsey 不等式。在该阶数上，每种红蓝边染色都含有红色四圈或所需阶数的蓝色完全图。",
+      "credit": "保罗·埃尔德什在一九七八年提出猜想，并在一九八四年记载了恩德雷·塞迈雷迪的上界。基瓦什、朗和斯科坎引用卡罗、李、鲁索和张发表的同阶上界。乔尔·斯宾塞通过避开短圈证明了下界。汤姆·博曼和彼得·基瓦什也从无四圈过程得到了下界。",
+      "motivation": "已知上界比二次增长少一个对数平方因子。埃尔德什问，当完全图的阶充分大时，能否从二次幂的指数中减去一个固定的正数。",
+      "statement": "是否存在实数 $\\varepsilon>0$ 和自然数 $n_0$，使得下列不等式对每个自然数 $n>n_0$ 都成立？\n\n$$R(C_4,K_n)<n^{2-\\varepsilon}$$",
+      "title": "四圈对完全图的 Ramsey 数幂次节省猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202531-2E0D-FourCycleCliqueRamseyHasPowerSaving",
+  "review_scope": {
+    "boundary_cases": "The strict threshold excludes clique order zero. Increasing the threshold can discard any fixed number of small orders. At positive clique orders an all-blue colouring forces every valid host order to be at least the clique order.",
+    "correspondence": {
+      "conclusion": "The real-valued power with exponent two minus the saving strictly exceeds an order at which every colouring contains one of the required subgraphs.",
+      "correspondence": "The least Ramsey order is a valid witness. Any valid witness bounds the least Ramsey order from above. Relabelling the two colours preserves the bound in the 1981 and 1984 restatements.",
+      "definitions": "A simple graph on Fin N gives the red edges of the complete host and its complement gives the blue edges. The copy predicates use injective adjacency-preserving maps from the four-cycle or the complete graph.",
+      "hypotheses": "The saving is a positive real. The threshold and clique order are natural numbers and the clique order strictly exceeds the threshold. Every simple graph on the chosen host is tested.",
+      "reviewer": "site-review-OQbIAA8Dg_Gu2KbIKN-DGyv8sTTIQCYEkAQVJM6H0D0",
+      "scope": "The target captures the entire assertion in equation (5) with cycle length fixed at four. The same assertion in asymptotic form appears in the pinned Formal Conjectures declaration Erdos159.erdos_159. The published logarithmic bound remains partial progress.",
+      "source_statement": "Erdős, 1978, Section 4, printed page 34, equation (5), asks for a fixed positive epsilon with a strict power-saving bound for every clique order above an epsilon-dependent threshold. Printed page 33 defines the two-colour graph Ramsey number."
+    },
+    "dependencies": "The target uses Mathlib’s finite vertex types, graph complement, cycle and complete graphs, ordinary copies, and real powers. The least-order comparison uses the well-ordering of the natural numbers. KaTeX 0.19.1 rendered all 24 formula occurrences from the frozen English and Chinese statements and definitions.",
+    "domains": "The host and pattern graphs are finite undirected simple graphs. Orders are natural numbers and the bound uses real arithmetic.",
+    "nonvacuity": "Every natural threshold has larger natural clique orders. For each host order an all-blue colouring exists. The finite clique Ramsey theorem supplies a valid order for each fixed positive clique order.",
+    "preparer": "site-publication-acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
+    "reviewer": "site-review-OQbIAA8Dg_Gu2KbIKN-DGyv8sTTIQCYEkAQVJM6H0D0",
+    "source_sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673",
+    "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "1978 proceedings, Section 4, p. 34, equation (5).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. Joel Spencer established a lower bound. Endre Szemerédi obtained the logarithmically improved upper bound reported by Erdős in 1984. Yair Caro, Yusheng Li, Cecil C. Rousseau, and Yuming Zhang published an upper bound of the same order. Tom Bohman and Peter Keevash bounded the independence number in the four-cycle-free process, yielding a lower bound.",
+    "revision": "acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
+    "sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673"
+  },
+  "source_digest": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673",
+  "sources": {
+    "README.md": {
+      "sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Erdős's conjecture from equation (5) of his 1978 paper, p. 34. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧\n    ∃ threshold : ℕ, ∀ n : ℕ, threshold < n →\n      ∃ N : ℕ, (N : ℝ) < Real.rpow (n : ℝ) (2 - ε) ∧\n        ∀ G : SimpleGraph (Fin N),\n          SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n            SimpleGraph.IsContained (SimpleGraph.completeGraph (Fin n)) Gᶜ\n",
+    "state": "preparing",
+    "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
+  },
+  "target_id": "proposition"
+}
