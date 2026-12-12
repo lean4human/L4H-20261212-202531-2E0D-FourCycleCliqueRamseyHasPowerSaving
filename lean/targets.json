@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-202531-2E0D-FourCycleCliqueRamseyHasPowerSaving",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a real number $\\varepsilon>0$ and a natural number $n_0$ such that the following inequality holds for every natural number $n>n_0$?\n\n$$R(C_4,K_n)<n^{2-\\varepsilon}$$",
+          "title": "Erdős’s power-saving conjecture for the four-cycle versus clique Ramsey number",
+          "value": "The target makes the power saving uniform over all sufficiently large clique orders. Its colour formulation gives an exact criterion for a proof or a disproof of the conjecture."
+        },
+        "zh": {
+          "statement": "是否存在实数 $\\varepsilon>0$ 和自然数 $n_0$，使得下列不等式对每个自然数 $n>n_0$ 都成立？\n\n$$R(C_4,K_n)<n^{2-\\varepsilon}$$",
+          "title": "四圈对完全图的 Ramsey 数幂次节省猜想",
+          "value": "固定目标要求同一个正指数节省量适用于所有充分大的完全图阶数。红蓝边染色表述给出了证明或否证该猜想的判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "1978 proceedings, Section 4, p. 34, equation (5).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. Joel Spencer established a lower bound. Endre Szemerédi obtained the logarithmically improved upper bound reported by Erdős in 1984. Yair Caro, Yusheng Li, Cecil C. Rousseau, and Yuming Zhang published an upper bound of the same order. Tom Bohman and Peter Keevash bounded the independence number in the four-cycle-free process, yielding a lower bound.",
+        "revision": "2facd36cb7a614dfecadd4a3fa3eed243034f690",
+        "sha256": "b5b79f7fefe5c2e0d0ed0688f8fc8b20a897e40256e76b423c56fd65e7b1a1b4"
+      },
+      "state": "preparing",
+      "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
+    }
+  }
 }
