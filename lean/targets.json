@@ -24,6 +24,30 @@
           "value": "固定目标要求同一个正指数节省量适用于所有充分大的完全图阶数。红蓝边染色表述给出了证明或否证该猜想的判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict threshold excludes clique order zero. Increasing the threshold can discard any fixed number of small orders. At positive clique orders an all-blue colouring forces every valid host order to be at least the clique order.",
+        "correspondence": {
+          "conclusion": "The real-valued power with exponent two minus the saving strictly exceeds an order at which every colouring contains one of the required subgraphs.",
+          "correspondence": "The least Ramsey order is a valid witness. Any valid witness bounds the least Ramsey order from above. Relabelling the two colours preserves the bound in the 1981 and 1984 restatements.",
+          "definitions": "A simple graph on Fin N gives the red edges of the complete host and its complement gives the blue edges. The copy predicates use injective adjacency-preserving maps from the four-cycle or the complete graph.",
+          "hypotheses": "The saving is a positive real. The threshold and clique order are natural numbers and the clique order strictly exceeds the threshold. Every simple graph on the chosen host is tested.",
+          "reviewer": "site-review-OQbIAA8Dg_Gu2KbIKN-DGyv8sTTIQCYEkAQVJM6H0D0",
+          "scope": "The target captures the entire assertion in equation (5) with cycle length fixed at four. The same assertion in asymptotic form appears in the pinned Formal Conjectures declaration Erdos159.erdos_159. The published logarithmic bound remains partial progress.",
+          "source_statement": "Erdős, 1978, Section 4, printed page 34, equation (5), asks for a fixed positive epsilon with a strict power-saving bound for every clique order above an epsilon-dependent threshold. Printed page 33 defines the two-colour graph Ramsey number."
+        },
+        "dependencies": "The target uses Mathlib’s finite vertex types, graph complement, cycle and complete graphs, ordinary copies, and real powers. The least-order comparison uses the well-ordering of the natural numbers. KaTeX 0.19.1 rendered all 24 formula occurrences from the frozen English and Chinese statements and definitions.",
+        "domains": "The host and pattern graphs are finite undirected simple graphs. Orders are natural numbers and the bound uses real arithmetic.",
+        "evidence": {
+          "audit_sha256": "feb0a3e4dd33d7485a2c05ce78f213ad26eb44ec9d5adc648a347e95ea3fcb10",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a6288d531a87e9407b114d4cbe5e84fdb10805964f572070e477d4eb93ae389"
+        },
+        "nonvacuity": "Every natural threshold has larger natural clique orders. For each host order an all-blue colouring exists. The finite clique Ramsey theorem supplies a valid order for each fixed positive clique order.",
+        "preparer": "site-publication-acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
+        "reviewer": "site-review-OQbIAA8Dg_Gu2KbIKN-DGyv8sTTIQCYEkAQVJM6H0D0",
+        "source_sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673",
+        "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "acf9b41d7e95aed1d80fe1655505eb7d7f60dc3e",
         "sha256": "718493377e318dbededcf4c45842e2b0c04b7a06a862f582532fd501d3a11673"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "68034838e6f81ab9ea5de577e9c1c03bfdb550c55f0fb589c267465e78b19c2a"
     }
   }
